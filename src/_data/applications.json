@@ -1,6 +1,7 @@
 {
+  "$comment": "Sätt show till true för att visa ett verktyg på sidan Applikationer.",
   "intro": "Human Factors Analysis (HFA) är en serie fria verktyg för säkerhets- och human factors-arbete. De bygger på samma designsystem, körs direkt i webbläsaren och kräver ingen installation, server eller inloggning. Analysen lämnar aldrig datorn om du inte själv exporterar den.",
-  "status": "Verktygen är under utveckling och filformaten kan ändras.",
+  "status": "HTA är det första verktyget i serien som publiceras här. Det är under utveckling och filformatet kan ändras. Fler verktyg läggs till när de är stabila.",
   "ways": [
     {
       "title": "Öppna i webbläsaren",
@@ -8,7 +9,7 @@
     },
     {
       "title": "Ladda ner och kör lokalt",
-      "text": "Varje verktyg finns som en enda HTML-fil. Spara den och öppna den från disk, även i isolerade nät utan internet."
+      "text": "Verktyget finns som en enda HTML-fil. Spara den och öppna den från disk, även i isolerade nät utan internet."
     },
     {
       "title": "Som artefakt i Claude",
@@ -18,6 +19,7 @@
   "apps": [
     {
       "id": "hta",
+      "show": true,
       "name": "HTA",
       "fullName": "Hierarchical Task Analysis",
       "what": "Uppgiftsträd med kopplad tabell för Tabular Task Analysis och mänskliga felmoder (HEI). Export till JSON och CSV.",
@@ -28,6 +30,7 @@
     },
     {
       "id": "bowtie",
+      "show": false,
       "name": "Bowtie",
       "fullName": "Barriäranalys",
       "what": "Fluga med orsaker, förebyggande och återställande barriärer, topphändelse och konsekvenser. Skrivs ut på en A4-sida.",
@@ -38,6 +41,7 @@
     },
     {
       "id": "stpa",
+      "show": false,
       "name": "STPA Workbench",
       "fullName": "System-Theoretic Process Analysis",
       "what": "Styrstruktur som ritas direkt i diagrammet, med tabeller för förluster, faror, osäkra styråtgärder och säkerhetskrav. Valfritt AI-stöd, även med lokal modell.",
@@ -48,6 +52,7 @@
     },
     {
       "id": "feta",
+      "show": false,
       "name": "FETA",
       "fullName": "Fault and Event Tree Analysis",
       "what": "Orsak–konsekvensdiagram med OCH- och ELLER-grindar, upprepade händelser, barriärkopplingar och valfri kvantifiering med minimala snittmängder.",

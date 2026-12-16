@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const data = JSON.parse(fs.readFileSync("src/_data/applications.json", "utf8"));
 const URL = "/applikationer/";
+const shown = data.apps.filter((a) => a.show === true);
 
 test.beforeEach(async ({ page }, testInfo) => {
   const errors = [];
@@ -34,8 +35,8 @@ test("tre sätt att använda verktygen", async ({ page }) => {
 
 test("varje verktyg har öppna, ladda ner och källkod", async ({ page }) => {
   await page.goto(URL);
-  await expect(page.locator(".app")).toHaveCount(data.apps.length);
-  for (const app of data.apps) {
+  await expect(page.locator(".app")).toHaveCount(shown.length);
+  for (const app of shown) {
     const card = page.locator(`#app-${app.id}`);
     await expect(card.locator(".app__name")).toContainText(app.name);
     await expect(card.getByRole("link", { name: `Öppna ${app.name}` })).toHaveAttribute("href", app.open);
@@ -44,6 +45,11 @@ test("varje verktyg har öppna, ladda ner och källkod", async ({ page }) => {
     await expect(download).toHaveAttribute("download", "");
     await expect(card.getByRole("link", { name: `Källkod för ${app.name}` })).toHaveAttribute("href", app.repo);
   }
+});
+
+test("bara verktyg med show: true visas", async ({ page }) => {
+  await page.goto(URL);
+  for (const app of data.apps) await expect(page.locator(`#app-${app.id}`)).toHaveCount(app.show === true ? 1 : 0);
 });
 
 test("länkarna i applications.json är https och nedladdningen är en HTML-fil", () => {

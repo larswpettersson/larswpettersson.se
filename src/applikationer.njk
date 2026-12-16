@@ -30,10 +30,11 @@ nav: applikationer
 
     <section class="section section--sunken" id="verktyg" aria-labelledby="verktyg-title">
       <div class="container">
-        <h2 id="verktyg-title" class="section__title">Verktygen</h2>
+{%- set apps = applications.apps | shown %}
+        <h2 id="verktyg-title" class="section__title">{% if apps.length == 1 %}Verktyget{% else %}Verktygen{% endif %}</h2>
         <p class="section__intro">{{ applications.status }}</p>
-        <ul class="app-list">
-{%- for app in applications.apps %}
+        <ul class="app-list{% if apps.length == 1 %} app-list--single{% endif %}">
+{%- for app in apps %}
           <li class="app" id="app-{{ app.id }}">
             <article class="app__body">
               <h3 class="app__name">{{ app.name }} <span class="app__full" lang="en">{{ app.fullName }}</span></h3>

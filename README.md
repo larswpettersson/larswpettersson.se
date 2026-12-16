@@ -13,7 +13,7 @@ Företagssajten för Lars W. Pettersson: UX och Human Factors Engineering för s
 | Rubrik, underrubrik, sajtnamn | `src/_data/site.json` |
 | Kompetenser och löptext | `src/_data/competencies.json` |
 | Publikationer | `src/_data/publications.json` |
-| Applikationer (urval, texter och länkar) | `src/_data/applications.json` |
+| Applikationer (urval med `show`, texter och länkar) | `src/_data/applications.json` |
 | Bilder till publikationer | `src/images/` (sökvägen i `image`, t.ex. `/images/agile-safety.jpg`) |
 | Sidornas struktur | `src/index.njk`, `src/applikationer.njk`, `src/_includes/base.njk` |
 | Färger (ljust och mörkt tema) | `brand-tokens.json` – testerna kontrollerar WCAG AA-kontrast |

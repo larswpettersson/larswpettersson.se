@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isRealLink, byYearDesc } from "../../eleventy.config.js";
+import { isRealLink, byYearDesc, shown } from "../../eleventy.config.js";
 
 test("isRealLink känner igen platshållare", () => {
   assert.equal(isRealLink("https://doi.org/10.1057/ivs.2009.2"), true);
@@ -29,4 +29,9 @@ test("publications.json har de fält som sidan kräver", async () => {
     assert.ok(!ids.has(p.id), `dubblett-id ${p.id}`);
     ids.add(p.id);
   }
+});
+
+test("shown visar bara verktyg med show: true", () => {
+  const apps = [{ id: "a", show: true }, { id: "b", show: false }, { id: "c" }];
+  assert.deepEqual(shown(apps).map((a) => a.id), ["a"]);
 });

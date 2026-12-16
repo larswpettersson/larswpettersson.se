@@ -352,6 +352,7 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 0;
   list-style: none;
 }
+.app-list--single { grid-template-columns: minmax(0, 48rem); }
 .app__body {
   display: flex;
   flex-direction: column;
