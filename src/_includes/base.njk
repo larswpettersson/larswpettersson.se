@@ -3,32 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.name }} – {{ site.title }}</title>
+  <title>{% if title %}{{ title }} – {{ site.name }}{% else %}{{ site.name }} – {{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ site.description }}">
   <meta name="color-scheme" content="light dark">
-  <link rel="canonical" href="{{ site.url }}/">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ site.name }} – {{ site.title }}">
   <meta property="og:description" content="{{ site.description }}">
-  <meta property="og:url" content="{{ site.url }}/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
   <script>
     // Sätt sparat tema före första ritningen, så att sidan inte blinkar.
     try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/hfa-tokens.css">
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="{{ root }}css/hfa-tokens.css">
+  <link rel="stylesheet" href="{{ root }}css/site.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Hoppa till innehållet</a>
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="site-header__name" href="#top">{{ site.name }}</a>
+      <a class="site-header__name" href="{{ root or './' }}">{{ site.name }}</a>
       <nav class="site-header__nav" aria-label="Huvudmeny">
         <ul class="nav">
-          <li><a href="#kompetenser">Kompetenser</a></li>
-          <li><a href="#publikationer">Publikationer</a></li>
+          <li><a href="{{ root }}#kompetenser">Kompetenser</a></li>
+          <li><a href="{{ root }}#publikationer">Publikationer</a></li>
+          <li><a href="{{ root }}applikationer/"{% if nav == "applikationer" %} aria-current="page"{% endif %}>Applikationer</a></li>
         </ul>
       </nav>
       <button class="theme-toggle" type="button" aria-pressed="false" hidden>
@@ -49,6 +50,6 @@
     </div>
   </footer>
 
-  <script src="js/theme.js" defer></script>
+  <script src="{{ root }}js/theme.js" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 Företagssajten för Lars W. Pettersson: UX och Human Factors Engineering för säkerhetskritiska system.
 
 - **Generator:** [Eleventy](https://www.11ty.dev/) – ger ren, statisk HTML utan JavaScript-ramverk.
-- **Design:** färger, typsnitt, storlekar och radier hämtas från [HFA DS](https://github.com/larswpettersson/hfa-ds) (`tokens.json`) och blir CSS-variabler i `src/css/hfa-tokens.css`. Ljust och mörkt tema följer besökarens system, och kan väljas med knappen i sidhuvudet.
+- **Design:** typsnitt, storlekar och radier hämtas från [HFA DS](https://github.com/larswpettersson/hfa-ds) (`tokens.json`). Färgerna är sajtens egen palett i `brand-tokens.json` (racing green, valnöt, kräm och mässing), som läggs ovanpå. Båda blir CSS-variabler i `src/css/hfa-tokens.css`. Ljust och mörkt tema följer besökarens system, och kan väljas med knappen i sidhuvudet.
 - **Drift:** GitHub Pages via GitHub Actions, egen domän `larswpettersson.se`.
 
 ## Ändra innehåll
@@ -13,8 +13,10 @@ Företagssajten för Lars W. Pettersson: UX och Human Factors Engineering för s
 | Rubrik, underrubrik, sajtnamn | `src/_data/site.json` |
 | Kompetenser och löptext | `src/_data/competencies.json` |
 | Publikationer | `src/_data/publications.json` |
+| Applikationer (urval, texter och länkar) | `src/_data/applications.json` |
 | Bilder till publikationer | `src/images/` (sökvägen i `image`, t.ex. `/images/agile-safety.jpg`) |
-| Sidans struktur | `src/index.njk`, `src/_includes/base.njk` |
+| Sidornas struktur | `src/index.njk`, `src/applikationer.njk`, `src/_includes/base.njk` |
+| Färger (ljust och mörkt tema) | `brand-tokens.json` – testerna kontrollerar WCAG AA-kontrast |
 | Layout och avstånd | `src/css/site.css` |
 
 En publikation vars `link` är tom eller en platshållare (`https://doi.org/...`) visas med märkningen **DOI-länk saknas**. En bild visas bara om filen finns.

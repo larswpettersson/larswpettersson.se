@@ -1,9 +1,9 @@
-import { loadTokens, declarations } from "../../scripts/sync-tokens.mjs";
+import { loadSiteTokens, declarations } from "../../scripts/sync-tokens.mjs";
 
 let cached;
-/** Värdet för en token i HFA DS, ur samma källa som bygget använder. */
+/** Värdet för en token som sajten använder (HFA DS + brand-tokens.json). */
 export async function tokenValue(set, name) {
-  cached ??= (await loadTokens()).json;
+  cached ??= (await loadSiteTokens()).json;
   const decl = new Map(declarations(cached[set]));
   return decl.get("--" + name.replace(/[._]/g, "-"));
 }

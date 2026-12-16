@@ -1,0 +1,207 @@
+{
+  "$description": "Sajtens egen färgpalett. Läggs ovanpå HFA DS tokens.json: typografi, storlekar och radier kommer från HFA DS, färgerna härifrån. Samma format och namn som HFA DS.",
+  "mode/light": {
+    "background.base": {
+      "$value": "#F5EFE4",
+      "$type": "color",
+      "$description": "Krämvit grund."
+    },
+    "background.elevated": {
+      "$value": "#FFFCF5",
+      "$type": "color",
+      "$description": "Kort och upphöjda ytor."
+    },
+    "background.sunken": {
+      "$value": "#EAE0CE",
+      "$type": "color",
+      "$description": "Infällda sektioner, varm sand."
+    },
+    "background.warning": {
+      "$value": "#E8D3A3",
+      "$type": "color",
+      "$description": "Märkning, t.ex. saknad DOI. Text = foreground.base."
+    },
+    "foreground.base": {
+      "$value": "#241A12",
+      "$type": "color",
+      "$description": "Brödtext, mörk espresso."
+    },
+    "foreground.muted": {
+      "$value": "#5C4A3B",
+      "$type": "color",
+      "$description": "Sekundär text, valnöt."
+    },
+    "foreground.subtle": {
+      "$value": "#9A8672",
+      "$type": "color",
+      "$description": "Linjer och ramar, inte text."
+    },
+    "brand.primary": {
+      "$value": "#004225",
+      "$type": "color",
+      "$description": "British racing green."
+    },
+    "brand.on_primary": {
+      "$value": "#FFFCF5",
+      "$type": "color",
+      "$description": "Text på brand.primary."
+    },
+    "info": {
+      "$value": "#0B5132",
+      "$type": "color",
+      "$description": "Länkar och fokus, racing green."
+    },
+    "accent": {
+      "$value": "#A7792F",
+      "$type": "color",
+      "$description": "Mässing. Dekor (linjer, prickar), inte text."
+    },
+    "accent.text": {
+      "$value": "#7A5518",
+      "$type": "color",
+      "$description": "Mässing som klarar textkontrast."
+    },
+    "hero.background": {
+      "$value": "#004225",
+      "$type": "color",
+      "$description": "Hero-ytan, racing green."
+    },
+    "hero.background-deep": {
+      "$value": "#00301B",
+      "$type": "color",
+      "$description": "Hero-ytans mörkare kant (gradient)."
+    },
+    "hero.foreground": {
+      "$value": "#F5EFE4",
+      "$type": "color",
+      "$description": "Text på hero-ytan."
+    },
+    "hero.muted": {
+      "$value": "#D8CDB8",
+      "$type": "color",
+      "$description": "Sekundär text på hero-ytan."
+    },
+    "hero.accent": {
+      "$value": "#C9A35E",
+      "$type": "color",
+      "$description": "Mässingslinje på hero-ytan."
+    },
+    "elevation.shadow-near": {
+      "$value": "rgba(60, 38, 18, 0.08)",
+      "$type": "color",
+      "$description": "Skugga nära ytan (djup)."
+    },
+    "elevation.shadow-far": {
+      "$value": "rgba(60, 38, 18, 0.12)",
+      "$type": "color",
+      "$description": "Mjuk skugga längre bort (djup)."
+    },
+    "elevation.highlight": {
+      "$value": "rgba(255, 255, 255, 0.7)",
+      "$type": "color",
+      "$description": "Ljus överkant på kort."
+    }
+  },
+  "mode/dark": {
+    "background.base": {
+      "$value": "#1F1914",
+      "$type": "color",
+      "$description": "Mörk choklad."
+    },
+    "background.elevated": {
+      "$value": "#2C241D",
+      "$type": "color",
+      "$description": "Kort och upphöjda ytor."
+    },
+    "background.sunken": {
+      "$value": "#16120E",
+      "$type": "color",
+      "$description": "Infällda sektioner."
+    },
+    "background.warning": {
+      "$value": "#5A4220",
+      "$type": "color",
+      "$description": "Märkning. Text = foreground.base."
+    },
+    "foreground.base": {
+      "$value": "#F4ECDF",
+      "$type": "color",
+      "$description": "Brödtext, kräm."
+    },
+    "foreground.muted": {
+      "$value": "#CDBDA7",
+      "$type": "color",
+      "$description": "Sekundär text."
+    },
+    "foreground.subtle": {
+      "$value": "#8A7764",
+      "$type": "color",
+      "$description": "Linjer och ramar, inte text."
+    },
+    "brand.primary": {
+      "$value": "#3F8F66",
+      "$type": "color",
+      "$description": "Racing green, ljusare för mörk bakgrund."
+    },
+    "brand.on_primary": {
+      "$value": "#16120E",
+      "$type": "color",
+      "$description": "Text på brand.primary."
+    },
+    "info": {
+      "$value": "#8FD1AC",
+      "$type": "color",
+      "$description": "Länkar och fokus."
+    },
+    "accent": {
+      "$value": "#C9A35E",
+      "$type": "color",
+      "$description": "Mässing. Dekor."
+    },
+    "accent.text": {
+      "$value": "#D9B877",
+      "$type": "color",
+      "$description": "Mässing som klarar textkontrast."
+    },
+    "hero.background": {
+      "$value": "#123524",
+      "$type": "color",
+      "$description": "Hero-ytan, djup racing green."
+    },
+    "hero.background-deep": {
+      "$value": "#0B2217",
+      "$type": "color",
+      "$description": "Hero-ytans mörkare kant (gradient)."
+    },
+    "hero.foreground": {
+      "$value": "#F4ECDF",
+      "$type": "color",
+      "$description": "Text på hero-ytan."
+    },
+    "hero.muted": {
+      "$value": "#CDBDA7",
+      "$type": "color",
+      "$description": "Sekundär text på hero-ytan."
+    },
+    "hero.accent": {
+      "$value": "#C9A35E",
+      "$type": "color",
+      "$description": "Mässingslinje på hero-ytan."
+    },
+    "elevation.shadow-near": {
+      "$value": "rgba(0, 0, 0, 0.30)",
+      "$type": "color",
+      "$description": "Skugga nära ytan (djup)."
+    },
+    "elevation.shadow-far": {
+      "$value": "rgba(0, 0, 0, 0.45)",
+      "$type": "color",
+      "$description": "Mjuk skugga längre bort (djup)."
+    },
+    "elevation.highlight": {
+      "$value": "rgba(255, 240, 215, 0.06)",
+      "$type": "color",
+      "$description": "Ljus överkant på kort."
+    }
+  }
+}

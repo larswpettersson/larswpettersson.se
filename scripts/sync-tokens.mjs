@@ -3,6 +3,9 @@
  * Genererar src/css/hfa-tokens.css – CSS-variabler från HFA DS tokens.json
  * (ljust och mörkt tema). Körs automatiskt före varje bygge (npm run build).
  *
+ * Färgerna skrivs över av sajtens egen palett i brand-tokens.json; typografi,
+ * storlekar och radier kommer från HFA DS.
+ *
  * Källa för tokens.json (första som finns):
  *   HFA_DS_TOKENS=/sökväg/till/tokens.json
  *   HFA_DS_DIR=/sökväg/till/hfa-ds          (läser tokens.json där)
@@ -28,6 +31,23 @@ function write(rel, content) {
   if (CHECK) { stale.push(rel); return; }
   fs.writeFileSync(file, content);
   console.log("Skrev", rel);
+}
+
+/** Lägger sajtens palett (brand-tokens.json) ovanpå HFA DS, set för set. */
+export function mergeBrand(hfa, brand) {
+  const out = { ...hfa };
+  for (const set of ["mode/light", "mode/dark"]) out[set] = { ...hfa[set], ...(brand?.[set] ?? {}) };
+  return out;
+}
+
+export function loadBrand() {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, "brand-tokens.json"), "utf8"));
+}
+
+/** HFA DS med sajtens palett ovanpå – det som sajten faktiskt använder. */
+export async function loadSiteTokens() {
+  const { json, source } = await loadTokens();
+  return { json: mergeBrand(json, loadBrand()), source };
 }
 
 export async function loadTokens() {
@@ -104,7 +124,8 @@ export function tokensCss(json) {
   const block = (sel, decls) => `${sel} {\n${decls.map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}\n`;
   return [
     `/* GENERERAD FIL – ändra inte för hand.`,
-    ` * Källa: larswpettersson/hfa-ds, tokens.json. Uppdatera med: npm run tokens */`,
+    ` * Källa: larswpettersson/hfa-ds tokens.json, med färger från brand-tokens.json.`,
+    ` * Uppdatera med: npm run tokens */`,
     ``,
     block(":root", [["color-scheme", "light"], ...light]),
     `/* Mörkt tema: följer systemet, om inte besökaren valt tema själv. */`,
@@ -121,7 +142,7 @@ export function tokensCss(json) {
 async function main() {
   const OUT = "src/css/hfa-tokens.css";
   try {
-    const { json, source } = await loadTokens();
+    const { json, source } = await loadSiteTokens();
     console.log("Tokens från", source);
     write(OUT, tokensCss(json));
   } catch (err) {
