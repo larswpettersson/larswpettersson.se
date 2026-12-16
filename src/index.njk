@@ -8,8 +8,9 @@ layout: base.njk
       </div>
     </section>
 
-    <section class="section" id="kompetenser" aria-labelledby="kompetenser-title">
+    <section class="section section--overlap" id="kompetenser" aria-labelledby="kompetenser-title">
       <div class="container">
+        <div class="panel">
         <h2 id="kompetenser-title" class="section__title">Kompetenser och arbetssätt</h2>
         <p class="section__intro">{{ competencies.intro }}</p>
         <ul class="cards">
@@ -24,6 +25,7 @@ layout: base.njk
           </li>
 {%- endfor %}
         </ul>
+        </div>
       </div>
     </section>
 

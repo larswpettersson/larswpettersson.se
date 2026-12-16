@@ -1,7 +1,8 @@
 /*
- * Sajtens stilar. Alla färger, typsnitt, storlekar och radier kommer från HFA DS
- * via css/hfa-tokens.css (genereras från tokens.json). Här finns bara layout och
- * ett avståndsraster i steg om 8 px, som HFA DS ännu inte har tokens för.
+ * Sajtens stilar. Typsnitt, storlekar och radier kommer från HFA DS och färgerna
+ * från sajtens egen palett (brand-tokens.json), båda via css/hfa-tokens.css.
+ * Här finns bara layout och ett avståndsraster i steg om 8 px, som HFA DS ännu
+ * inte har tokens för.
  */
 
 :root {
@@ -14,6 +15,10 @@
   --space-7: 64px;
   --space-8: 96px;
   --container: 72rem;
+  /* Djup: tre nivåer av varma, mjuka skuggor. Färgerna kommer från brand-tokens.json. */
+  --elevation-1: 0 1px 2px var(--elevation-shadow-near), 0 2px 6px var(--elevation-shadow-near);
+  --elevation-2: 0 1px 2px var(--elevation-shadow-near), 0 6px 16px var(--elevation-shadow-near), 0 18px 40px -12px var(--elevation-shadow-far);
+  --elevation-3: 0 2px 4px var(--elevation-shadow-near), 0 12px 28px var(--elevation-shadow-far), 0 32px 64px -24px var(--elevation-shadow-far);
   --measure: 42rem;
 }
 
@@ -75,8 +80,11 @@ a:hover { text-decoration-thickness: 2px; }
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--background-base);
-  border-bottom: var(--border-width-normal) solid var(--background-sunken);
+  background: color-mix(in srgb, var(--background-base) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: var(--border-width-normal) solid color-mix(in srgb, var(--foreground-subtle) 35%, transparent);
+  box-shadow: var(--elevation-1);
 }
 .site-header__inner {
   display: flex;
@@ -97,13 +105,14 @@ a:hover { text-decoration-thickness: 2px; }
   width: 10px; height: 10px;
   margin-right: var(--space-2);
   border-radius: var(--radius-round);
-  background: var(--brand-primary);
+  background: var(--accent);
   vertical-align: 0.05em;
 }
 
 .nav { display: flex; gap: var(--space-4); margin: 0; padding: 0; list-style: none; font-size: var(--font-size-sm); }
 .nav a { color: var(--foreground-muted); text-decoration: none; }
 .nav a:hover { color: var(--foreground-base); text-decoration: underline; }
+.nav a[aria-current="page"] { color: var(--foreground-base); font-weight: var(--font-weight-bold); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 
 .theme-toggle {
   display: inline-flex;
@@ -124,7 +133,29 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Hero ---------- */
 
-.hero { padding-block: var(--space-8) var(--space-7); }
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: var(--space-8) calc(var(--space-8) + var(--space-5));
+  color: var(--hero-foreground);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent 70%),
+    radial-gradient(40rem 24rem at -10% 110%, color-mix(in srgb, var(--hero-background-deep) 90%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--hero-background) 0%, var(--hero-background-deep) 100%);
+}
+/* Två svaga konturringar ger lager utan att ta uppmärksamhet. */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--hero-accent) 28%, transparent);
+  pointer-events: none;
+}
+.hero::before { width: 46rem; height: 46rem; right: -14rem; top: -18rem; }
+.hero::after { width: 30rem; height: 30rem; right: -6rem; top: -10rem; border-color: color-mix(in srgb, var(--hero-accent) 18%, transparent); }
 .hero__title {
   max-width: 24ch;
   font-size: clamp(var(--font-size-2xl), 2.5vw + 1.25rem, calc(var(--font-size-2xl) * 1.75));
@@ -138,12 +169,12 @@ a:hover { text-decoration-thickness: 2px; }
   height: var(--space-1);
   margin-top: var(--space-4);
   border-radius: var(--radius-round);
-  background: var(--brand-primary);
+  background: var(--hero-accent);
 }
 .hero__lead {
   max-width: var(--measure);
   margin-top: var(--space-4);
-  color: var(--foreground-muted);
+  color: var(--hero-muted);
   font-size: var(--font-size-lg);
   line-height: var(--typography-body-line-height);
 }
@@ -152,7 +183,27 @@ a:hover { text-decoration-thickness: 2px; }
 
 .section { padding-block: var(--space-7); }
 @media (min-width: 48rem) { .section { padding-block: var(--space-8); } }
-.section--sunken { background: var(--background-sunken); }
+.section--sunken {
+  background: var(--background-sunken);
+  box-shadow: inset 0 12px 24px -16px var(--elevation-shadow-far);
+}
+/* Första sektionen lyfts upp över hero-ytan, så att korten ligger i ett eget lager. */
+.section--overlap { padding-top: 0; }
+.section--overlap > .container {
+  position: relative;
+  margin-top: calc(var(--space-8) * -1);
+}
+.panel {
+  padding: var(--space-4);
+  background: var(--background-elevated);
+  border-radius: calc(var(--small-radius) * 2);
+  box-shadow: var(--elevation-3), inset 0 1px 0 var(--elevation-highlight);
+}
+@media (min-width: 48rem) { .panel { padding: var(--space-6); } }
+@media (max-width: 30rem) {
+  .container { padding-inline: var(--space-3); }
+  .card, .pub__body { padding: var(--space-4); }
+}
 
 .section__title {
   font-size: var(--font-size-xl);
@@ -176,9 +227,10 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .card {
   padding: var(--space-5);
-  background: var(--background-elevated);
+  background: var(--background-base);
   border-radius: var(--small-radius);
   border-top: var(--border-width-strong) solid var(--brand-primary);
+  box-shadow: var(--elevation-1), inset 0 1px 0 var(--elevation-highlight);
 }
 .card__title {
   font-size: var(--font-size-lg);
@@ -207,6 +259,8 @@ a:hover { text-decoration-thickness: 2px; }
   padding: var(--space-5);
   background: var(--background-elevated);
   border-radius: var(--small-radius);
+  border-left: var(--border-width-strong) solid var(--accent);
+  box-shadow: var(--elevation-2), inset 0 1px 0 var(--elevation-highlight);
 }
 @media (min-width: 48rem) {
   .pub__body--image { grid-template-columns: 12rem 1fr; }
@@ -219,7 +273,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .pub__text { max-width: var(--measure); }
 .pub__year {
-  color: var(--foreground-muted);
+  color: var(--accent-text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums;
@@ -247,6 +301,104 @@ a:hover { text-decoration-thickness: 2px; }
   font-weight: var(--font-weight-bold);
 }
 
+/* ---------- Applikationer ---------- */
+
+.hero--compact { padding-block: var(--space-7) calc(var(--space-8) + var(--space-5)); }
+
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: way;
+}
+.way {
+  counter-increment: way;
+  padding: var(--space-4);
+  background: var(--background-base);
+  border-radius: var(--small-radius);
+  box-shadow: var(--elevation-1), inset 0 1px 0 var(--elevation-highlight);
+  color: var(--foreground-muted);
+  font-size: var(--font-size-sm);
+}
+.way__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  color: var(--foreground-base);
+  font-size: var(--font-size-md);
+}
+.way__title::before {
+  content: counter(way);
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-round);
+  background: var(--brand-primary);
+  color: var(--brand-on-primary);
+  font-size: var(--font-size-sm);
+}
+
+.app-list {
+  display: grid;
+  /* Två kolumner på bred skärm, så att fyra verktyg blir ett jämnt rutnät. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.app-list--single { grid-template-columns: minmax(0, 48rem); }
+.app__body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-5);
+  background: var(--background-elevated);
+  border-radius: var(--small-radius);
+  border-top: var(--border-width-strong) solid var(--brand-primary);
+  box-shadow: var(--elevation-2), inset 0 1px 0 var(--elevation-highlight);
+}
+.app__name { font-size: var(--font-size-xl); line-height: var(--typography-heading-2-line-height); }
+.app__full {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--accent-text);
+  font-size: var(--font-size-sm);
+}
+.app__what { margin-top: var(--space-3); }
+.app__use { margin-top: var(--space-3); color: var(--foreground-muted); font-size: var(--font-size-sm); }
+.app__use strong { color: var(--foreground-base); }
+.app__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width-normal) solid var(--brand-primary);
+  border-radius: var(--small-radius);
+  color: var(--info);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  box-shadow: var(--elevation-1);
+}
+.button:hover { background: var(--background-base); }
+.button--primary { background: var(--brand-primary); color: var(--brand-on-primary); }
+.button--primary:hover { background: var(--brand-primary); filter: brightness(1.12); }
+
 /* ---------- Sidfot ---------- */
 
 .site-footer {
@@ -264,5 +416,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 @media print {
   .site-header, .theme-toggle, .skip-link { display: none; }
-  .section--sunken { background: none; }
+  .hero { color: inherit; background: none; padding-block: var(--space-5); }
+  .hero::before, .hero::after { display: none; }
+  .section--sunken { background: none; box-shadow: none; }
+  .panel, .card, .pub__body { box-shadow: none; }
+  .section--overlap > .container { margin-top: 0; }
 }

@@ -1,28 +1,29 @@
 /* GENERERAD FIL – ändra inte för hand.
- * Källa: larswpettersson/hfa-ds, tokens.json. Uppdatera med: npm run tokens */
+ * Källa: larswpettersson/hfa-ds tokens.json, med färger från brand-tokens.json.
+ * Uppdatera med: npm run tokens */
 
 :root {
   color-scheme: light;
   --radius-round: 999px;
-  --info: #18456D;
+  --info: #0B5132;
   --success: #346E4E;
   --warning: #6D4501;
-  --foreground-base: #0D1117;
+  --foreground-base: #241A12;
   --border-width-normal: 1px;
   --error: #5D1A14;
-  --background-base: #EAF0F6;
+  --background-base: #F5EFE4;
   --border-width-strong: 3px;
-  --background-elevated: #FAFBFC;
-  --background-sunken: #E0E6EC;
+  --background-elevated: #FFFCF5;
+  --background-sunken: #EAE0CE;
   --background-info: #7CB8F0;
   --background-success: #B9EDC4;
-  --background-warning: #FAD153;
+  --background-warning: #E8D3A3;
   --background-error: #D79A96;
-  --foreground-muted: #57606A;
-  --foreground-subtle: #8B949E;
-  --brand-primary: #D70000;
+  --foreground-muted: #5C4A3B;
+  --foreground-subtle: #9A8672;
+  --brand-primary: #004225;
   --brand-primary-subtle: #FFE5E5;
-  --brand-on-primary: #FFFFFF;
+  --brand-on-primary: #FFFCF5;
   --brand-secondary: #B30000;
   --brand-on-secondary: #FFFFFF;
   --brand-tertiary: #870000;
@@ -49,57 +50,87 @@
   --typography-small-line-height: 1.5;
   --typography-caption-bold-line-height: 1.35;
   --typography-code-line-height: 1.5;
+  --accent: #A7792F;
+  --accent-text: #7A5518;
+  --hero-background: #004225;
+  --hero-background-deep: #00301B;
+  --hero-foreground: #F5EFE4;
+  --hero-muted: #D8CDB8;
+  --hero-accent: #C9A35E;
+  --elevation-shadow-near: rgba(60, 38, 18, 0.08);
+  --elevation-shadow-far: rgba(60, 38, 18, 0.12);
+  --elevation-highlight: rgba(255, 255, 255, 0.7);
 }
 
 /* Mörkt tema: följer systemet, om inte besökaren valt tema själv. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --foreground-base: #FAFBFC;
-    --info: #94C7F5;
+    --foreground-base: #F4ECDF;
+    --info: #8FD1AC;
     --warning: #EBCB7B;
     --error: #EEA090;
     --success: #B7FFC6;
-    --background-base: #272C34;
-    --background-elevated: #383D45;
-    --background-sunken: #191E25;
+    --background-base: #1F1914;
+    --background-elevated: #2C241D;
+    --background-sunken: #16120E;
     --background-info: #133B63;
     --background-success: #2B5945;
-    --background-warning: #544A06;
+    --background-warning: #5A4220;
     --background-error: #502E24;
-    --foreground-muted: #C9D1D9;
-    --foreground-subtle: #9CA3AF;
-    --brand-primary: #FF4444;
+    --foreground-muted: #CDBDA7;
+    --foreground-subtle: #8A7764;
+    --brand-primary: #3F8F66;
     --brand-primary-subtle: #3D1515;
+    --brand-on-primary: #16120E;
     --brand-secondary: #FF6666;
     --brand-tertiary: #FF8888;
     --brand-on-tertiary: #0D1117;
     --brand-inverted: #D70000;
     --border-width-strong: 2px;
+    --accent: #C9A35E;
+    --accent-text: #D9B877;
+    --hero-background: #123524;
+    --hero-background-deep: #0B2217;
+    --hero-foreground: #F4ECDF;
+    --hero-muted: #CDBDA7;
+    --elevation-shadow-near: rgba(0, 0, 0, 0.30);
+    --elevation-shadow-far: rgba(0, 0, 0, 0.45);
+    --elevation-highlight: rgba(255, 240, 215, 0.06);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --foreground-base: #FAFBFC;
-  --info: #94C7F5;
+  --foreground-base: #F4ECDF;
+  --info: #8FD1AC;
   --warning: #EBCB7B;
   --error: #EEA090;
   --success: #B7FFC6;
-  --background-base: #272C34;
-  --background-elevated: #383D45;
-  --background-sunken: #191E25;
+  --background-base: #1F1914;
+  --background-elevated: #2C241D;
+  --background-sunken: #16120E;
   --background-info: #133B63;
   --background-success: #2B5945;
-  --background-warning: #544A06;
+  --background-warning: #5A4220;
   --background-error: #502E24;
-  --foreground-muted: #C9D1D9;
-  --foreground-subtle: #9CA3AF;
-  --brand-primary: #FF4444;
+  --foreground-muted: #CDBDA7;
+  --foreground-subtle: #8A7764;
+  --brand-primary: #3F8F66;
   --brand-primary-subtle: #3D1515;
+  --brand-on-primary: #16120E;
   --brand-secondary: #FF6666;
   --brand-tertiary: #FF8888;
   --brand-on-tertiary: #0D1117;
   --brand-inverted: #D70000;
   --border-width-strong: 2px;
+  --accent: #C9A35E;
+  --accent-text: #D9B877;
+  --hero-background: #123524;
+  --hero-background-deep: #0B2217;
+  --hero-foreground: #F4ECDF;
+  --hero-muted: #CDBDA7;
+  --elevation-shadow-near: rgba(0, 0, 0, 0.30);
+  --elevation-shadow-far: rgba(0, 0, 0, 0.45);
+  --elevation-highlight: rgba(255, 240, 215, 0.06);
 }

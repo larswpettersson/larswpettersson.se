@@ -17,10 +17,16 @@ export function byYearDesc(items) {
   return [...items].sort((a, b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title));
 }
 
+/** Verktyg som ska visas på sidan Applikationer (show: true). */
+export function shown(apps) {
+  return apps.filter((a) => a.show === true);
+}
+
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/images": "images", "src/favicon.svg": "favicon.svg", "src/CNAME": "CNAME" });
   eleventyConfig.addFilter("isRealLink", isRealLink);
   eleventyConfig.addFilter("byYearDesc", byYearDesc);
+  eleventyConfig.addFilter("shown", shown);
   // Bilden visas bara om filen finns, så att en saknad bild inte ger en trasig ikon.
   eleventyConfig.addFilter("imageExists", (src) => !!src && fs.existsSync(path.join("src", src.replace(/^\//, ""))));
   eleventyConfig.addFilter("relative", (src) => String(src).replace(/^\//, ""));

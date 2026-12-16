@@ -1,0 +1,65 @@
+{
+  "$comment": "Sätt show till true för att visa ett verktyg på sidan Applikationer.",
+  "intro": "Human Factors Analysis (HFA) är en serie fria verktyg för säkerhets- och human factors-arbete. De bygger på samma designsystem, körs direkt i webbläsaren och kräver ingen installation, server eller inloggning. Analysen lämnar aldrig datorn om du inte själv exporterar den.",
+  "status": "HTA är det första verktyget i serien som publiceras här. Det är under utveckling och filformatet kan ändras. Fler verktyg läggs till när de är stabila.",
+  "ways": [
+    {
+      "title": "Öppna i webbläsaren",
+      "text": "Klicka på Öppna och börja arbeta direkt. Inget konto, inget att installera."
+    },
+    {
+      "title": "Ladda ner och kör lokalt",
+      "text": "Verktyget finns som en enda HTML-fil. Spara den och öppna den från disk, även i isolerade nät utan internet."
+    },
+    {
+      "title": "Som artefakt i Claude",
+      "text": "Enfilsversionen fungerar som en artefakt i Claude och Claude Code, så att analysen kan byggas och granskas tillsammans med en AI-assistent."
+    }
+  ],
+  "apps": [
+    {
+      "id": "hta",
+      "show": true,
+      "name": "HTA",
+      "fullName": "Hierarchical Task Analysis",
+      "what": "Uppgiftsträd med kopplad tabell för Tabular Task Analysis och mänskliga felmoder (HEI). Export till JSON och CSV.",
+      "use": "Bryt ner ett arbetsmoment, t.ex. ett bromsprov eller en växling, tillsammans med de som utför det. Tabellen blir underlag för riskbedömning, utbildning och krav på gränssnitt.",
+      "open": "https://larswpettersson.github.io/hfa-hta/HTA.html",
+      "download": "https://larswpettersson.github.io/hfa-hta/hta_offline.html",
+      "repo": "https://github.com/larswpettersson/hfa-hta"
+    },
+    {
+      "id": "bowtie",
+      "show": false,
+      "name": "Bowtie",
+      "fullName": "Barriäranalys",
+      "what": "Fluga med orsaker, förebyggande och återställande barriärer, topphändelse och konsekvenser. Skrivs ut på en A4-sida.",
+      "use": "Visa på ett möte hur en olycka kan uppstå och vilka barriärer som skyddar, och var de är svaga. Fungerar bra på projektor och i riskseminarier.",
+      "open": "https://larswpettersson.github.io/hfa-bowtie/Bowtie.html",
+      "download": "https://larswpettersson.github.io/hfa-bowtie/Bowtie_offline.html",
+      "repo": "https://github.com/larswpettersson/hfa-bowtie"
+    },
+    {
+      "id": "stpa",
+      "show": false,
+      "name": "STPA Workbench",
+      "fullName": "System-Theoretic Process Analysis",
+      "what": "Styrstruktur som ritas direkt i diagrammet, med tabeller för förluster, faror, osäkra styråtgärder och säkerhetskrav. Valfritt AI-stöd, även med lokal modell.",
+      "use": "Analysera samspelet mellan människor, teknik och organisation i ett ledningssystem, och för säkerhetskraven vidare till RAMS- och safety-arbetet.",
+      "open": "https://larswpettersson.github.io/hfa-stpa/workbench/",
+      "download": "https://larswpettersson.github.io/hfa-stpa/workbench/stpa_offline.html",
+      "repo": "https://github.com/larswpettersson/hfa-stpa"
+    },
+    {
+      "id": "feta",
+      "show": false,
+      "name": "FETA",
+      "fullName": "Fault and Event Tree Analysis",
+      "what": "Orsak–konsekvensdiagram med OCH- och ELLER-grindar, upprepade händelser, barriärkopplingar och valfri kvantifiering med minimala snittmängder.",
+      "use": "Fördjupa en bowtie enligt IEC 61508-7 när en risk behöver kvantifieras, t.ex. inför ett beslut om en ny barriär eller ett säkerhetsintyg.",
+      "open": "https://larswpettersson.github.io/hfa-feta/FETA.html",
+      "download": "https://larswpettersson.github.io/hfa-feta/FETA_offline.html",
+      "repo": "https://github.com/larswpettersson/hfa-feta"
+    }
+  ]
+}
