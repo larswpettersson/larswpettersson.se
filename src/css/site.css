@@ -1,0 +1,268 @@
+/*
+ * Sajtens stilar. Alla färger, typsnitt, storlekar och radier kommer från HFA DS
+ * via css/hfa-tokens.css (genereras från tokens.json). Här finns bara layout och
+ * ett avståndsraster i steg om 8 px, som HFA DS ännu inte har tokens för.
+ */
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --container: 72rem;
+  --measure: 42rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-8); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--background-base);
+  color: var(--foreground-base);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--typography-body-line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; font-weight: var(--font-weight-bold); text-wrap: balance; }
+p { margin: 0; }
+
+a { color: var(--info); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: var(--border-width-strong) solid var(--info); outline-offset: 3px; border-radius: 2px; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+@media (min-width: 48rem) { .container { padding-inline: var(--space-6); } }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -100px;
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background: var(--background-elevated);
+  border-radius: var(--small-radius);
+}
+.skip-link:focus { top: var(--space-3); }
+
+/* ---------- Sidhuvud ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--background-base);
+  border-bottom: var(--border-width-normal) solid var(--background-sunken);
+}
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+}
+.site-header__name {
+  margin-right: auto;
+  color: var(--foreground-base);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+.site-header__name::before {
+  content: "";
+  display: inline-block;
+  width: 10px; height: 10px;
+  margin-right: var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--brand-primary);
+  vertical-align: 0.05em;
+}
+
+.nav { display: flex; gap: var(--space-4); margin: 0; padding: 0; list-style: none; font-size: var(--font-size-sm); }
+.nav a { color: var(--foreground-muted); text-decoration: none; }
+.nav a:hover { color: var(--foreground-base); text-decoration: underline; }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width-normal) solid var(--foreground-subtle);
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: var(--foreground-muted);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { color: var(--foreground-base); border-color: var(--foreground-muted); }
+.theme-toggle[aria-pressed="true"] { background: var(--background-elevated); color: var(--foreground-base); }
+
+/* ---------- Hero ---------- */
+
+.hero { padding-block: var(--space-8) var(--space-7); }
+.hero__title {
+  max-width: 24ch;
+  font-size: clamp(var(--font-size-2xl), 2.5vw + 1.25rem, calc(var(--font-size-2xl) * 1.75));
+  line-height: var(--typography-heading-1-line-height);
+  letter-spacing: -0.01em;
+}
+.hero__title::after {
+  content: "";
+  display: block;
+  width: var(--space-7);
+  height: var(--space-1);
+  margin-top: var(--space-4);
+  border-radius: var(--radius-round);
+  background: var(--brand-primary);
+}
+.hero__lead {
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+  color: var(--foreground-muted);
+  font-size: var(--font-size-lg);
+  line-height: var(--typography-body-line-height);
+}
+
+/* ---------- Sektioner ---------- */
+
+.section { padding-block: var(--space-7); }
+@media (min-width: 48rem) { .section { padding-block: var(--space-8); } }
+.section--sunken { background: var(--background-sunken); }
+
+.section__title {
+  font-size: var(--font-size-xl);
+  line-height: var(--typography-heading-2-line-height);
+}
+.section__intro {
+  max-width: var(--measure);
+  margin-top: var(--space-3);
+  color: var(--foreground-muted);
+}
+
+/* ---------- Kompetenskort ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  padding: var(--space-5);
+  background: var(--background-elevated);
+  border-radius: var(--small-radius);
+  border-top: var(--border-width-strong) solid var(--brand-primary);
+}
+.card__title {
+  font-size: var(--font-size-lg);
+  line-height: var(--typography-heading-3-line-height);
+}
+.card__list {
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-4);
+  color: var(--foreground-muted);
+  font-size: var(--font-size-sm);
+}
+.card__list li + li { margin-top: var(--space-2); }
+
+/* ---------- Publikationer ---------- */
+
+.pub-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pub__body {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--background-elevated);
+  border-radius: var(--small-radius);
+}
+@media (min-width: 48rem) {
+  .pub__body--image { grid-template-columns: 12rem 1fr; }
+}
+.pub__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--small-radius);
+  background: var(--background-sunken);
+}
+.pub__text { max-width: var(--measure); }
+.pub__year {
+  color: var(--foreground-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.pub__title {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-lg);
+  line-height: var(--typography-heading-3-line-height);
+}
+.pub__abstract { margin-top: var(--space-2); }
+.pub__citation {
+  margin-top: var(--space-2);
+  color: var(--foreground-muted);
+  font-size: var(--font-size-sm);
+}
+.pub__actions { margin-top: var(--space-3); font-size: var(--font-size-sm); }
+.pub__link { font-weight: var(--font-weight-bold); }
+.pub__missing {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--background-warning);
+  color: var(--foreground-base);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Sidfot ---------- */
+
+.site-footer {
+  border-top: var(--border-width-normal) solid var(--background-sunken);
+  color: var(--foreground-muted);
+  font-size: var(--font-size-sm);
+}
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+}
+
+@media print {
+  .site-header, .theme-toggle, .skip-link { display: none; }
+  .section--sunken { background: none; }
+}

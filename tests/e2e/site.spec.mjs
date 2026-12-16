@@ -1,0 +1,78 @@
+import fs from "node:fs";
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { SITE_URL } from "./helpers.mjs";
+
+const publications = JSON.parse(fs.readFileSync("src/_data/publications.json", "utf8"));
+const competencies = JSON.parse(fs.readFileSync("src/_data/competencies.json", "utf8"));
+const isPlaceholder = (link) => !link || /\.\.\.|…/.test(link);
+
+test.beforeEach(async ({ page }, testInfo) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  testInfo.errors_ = errors;
+});
+
+test.afterEach(async ({}, testInfo) => {
+  expect(testInfo.errors_, "inga fel i konsolen").toEqual([]);
+});
+
+test("sidan laddar med rubriker och texter från specen", async ({ page }) => {
+  await page.goto(SITE_URL);
+  await expect(page).toHaveTitle(/UX och Human Factors Engineering/);
+  await expect(page.locator("h1")).toHaveText("UX och Human Factors Engineering för säkerhetskritiska system");
+  await expect(page.locator(".hero__lead")).toContainText("Broar mellan komplex teknik och mänsklig förmåga");
+  await expect(page.locator("h1")).toHaveCount(1);
+});
+
+test("tre kompetensområden", async ({ page }) => {
+  await page.goto(SITE_URL);
+  const titles = page.locator("#kompetenser .card__title");
+  await expect(titles).toHaveText(competencies.areas.map((a) => a.title));
+  await expect(page.locator("#kompetenser")).toContainText("CENELEC EN 50126");
+});
+
+test("publikationer: alla visas, nyast först", async ({ page }) => {
+  await page.goto(SITE_URL);
+  const years = await page.locator(".pub__year").allInnerTexts();
+  expect(years).toHaveLength(publications.length);
+  const nums = years.map(Number);
+  expect(nums).toEqual([...nums].sort((a, b) => b - a));
+});
+
+test("publikationer: platshållar-DOI markeras som saknad, riktiga länkar fungerar", async ({ page }) => {
+  await page.goto(SITE_URL);
+  for (const p of publications) {
+    const item = page.locator(`#pub-${p.id}`);
+    await expect(item.locator(".pub__title")).toHaveText(p.title);
+    if (isPlaceholder(p.link)) {
+      await expect(item.locator("[data-missing-link]")).toHaveText("DOI-länk saknas");
+      await expect(item.locator("a")).toHaveCount(0);
+    } else {
+      await expect(item.locator("a.pub__link")).toHaveAttribute("href", p.link);
+      await expect(item.locator("[data-missing-link]")).toHaveCount(0);
+    }
+  }
+});
+
+test("bilder som saknas på disk ger ingen trasig bild", async ({ page }) => {
+  await page.goto(SITE_URL);
+  const broken = await page.locator("img").evaluateAll((imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
+  expect(broken).toEqual([]);
+});
+
+test("ingen horisontell scroll", async ({ page }) => {
+  await page.goto(SITE_URL);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+for (const scheme of ["light", "dark"]) {
+  test(`tillgänglighet (axe, WCAG 2.2 AA) i ${scheme === "light" ? "ljust" : "mörkt"} tema`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(SITE_URL);
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+  });
+}

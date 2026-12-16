@@ -1,0 +1,59 @@
+---
+layout: base.njk
+---
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title" class="hero__title">{{ site.title }}</h1>
+        <p class="hero__lead">{{ site.description }}</p>
+      </div>
+    </section>
+
+    <section class="section" id="kompetenser" aria-labelledby="kompetenser-title">
+      <div class="container">
+        <h2 id="kompetenser-title" class="section__title">Kompetenser och arbetssätt</h2>
+        <p class="section__intro">{{ competencies.intro }}</p>
+        <ul class="cards">
+{%- for area in competencies.areas %}
+          <li class="card">
+            <h3 class="card__title">{{ area.title }}</h3>
+            <ul class="card__list">
+{%- for point in area.points %}
+              <li>{{ point }}</li>
+{%- endfor %}
+            </ul>
+          </li>
+{%- endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--sunken" id="publikationer" aria-labelledby="publikationer-title">
+      <div class="container">
+        <h2 id="publikationer-title" class="section__title">Publikationer och forskning</h2>
+        <p class="section__intro">Forskning om visualisering, samarbete och ledning i krävande miljöer, med nedslag i mänskliga faktorer och säkerhet inom järnväg.</p>
+        <ol class="pub-list">
+{%- for p in publications | byYearDesc %}
+          <li class="pub" id="pub-{{ p.id }}">
+            <article class="pub__body{% if p.image | imageExists %} pub__body--image{% endif %}">
+{%- if p.image | imageExists %}
+              <img class="pub__image" src="{{ p.image | relative }}" alt="" loading="lazy" width="320" height="200">
+{%- endif %}
+              <div class="pub__text">
+                <p class="pub__year"><time datetime="{{ p.year }}">{{ p.year }}</time></p>
+                <h3 class="pub__title" lang="en">{{ p.title }}</h3>
+                <p class="pub__abstract">{{ p.abstract }}</p>
+                <p class="pub__citation" lang="en">{{ p.citation }}</p>
+                <p class="pub__actions">
+{%- if p.link | isRealLink %}
+                  <a class="pub__link" href="{{ p.link }}">Läs publikationen<span class="visually-hidden">: {{ p.title }}</span> <span aria-hidden="true">→</span></a>
+{%- else %}
+                  <span class="pub__missing" data-missing-link>DOI-länk saknas</span>
+{%- endif %}
+                </p>
+              </div>
+            </article>
+          </li>
+{%- endfor %}
+        </ol>
+      </div>
+    </section>

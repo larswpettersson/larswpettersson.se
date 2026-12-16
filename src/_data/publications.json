@@ -1,0 +1,47 @@
+[
+  {
+    "id": "1",
+    "title": "Evaluating 2D and 3D visualizations of spatiotemporal information",
+    "year": "2008",
+    "abstract": "Utvärdering av hur spatiotemporala data kan visualiseras och förstås i olika dimensioner.",
+    "citation": "Kjellin, A., Pettersson, L. W., Seipel, S., & Lind, M. (2008). ACM Transactions on Applied Perception.",
+    "link": "https://doi.org/10.1145/1823018.1823020",
+    "image": "/images/spatiotemporal-viz.jpg"
+  },
+  {
+    "id": "2",
+    "title": "Implementation of agile processes in human factors and safety management–A case study from the Swedish national train management project",
+    "year": "2021",
+    "abstract": "Fallstudie om hur agila metoder integreras i säkerhetskritiskt arbete och mänskliga faktorer.",
+    "citation": "Pettersson, L., Ragnevi, T., & Olsson, E. (2021). International Human Factors Rail.",
+    "link": "https://doi.org/...",
+    "image": "/images/agile-safety.jpg"
+  },
+  {
+    "id": "3",
+    "title": "Different levels of 3D: An evaluation of visualized discrete spatiotemporal data in space-time cubes",
+    "year": "2010",
+    "abstract": "Undersökning av hur olika abstraktionsnivåer i 3D påverkar förståelsen av tidsrumslig data.",
+    "citation": "Kjellin, A., Pettersson, L. W., Seipel, S., & Lind, M. (2010). Information Visualization.",
+    "link": "https://doi.org/10.1057/ivs.2009.23",
+    "image": "/images/spacetime-cubes.jpg"
+  },
+  {
+    "id": "4",
+    "title": "Collaborative 3D visualizations of geo-spatial information for command and control",
+    "year": "2004",
+    "abstract": "Metoder för gemensam lägesbild och geodata i krävande ledningsmiljöer.",
+    "citation": "Pettersson, L. W., Spak, U., & Seipel, S. (2004). SIGRAD.",
+    "link": "https://doi.org/...",
+    "image": "/images/command-control-3d.jpg"
+  },
+  {
+    "id": "5",
+    "title": "On the role of visual references in collaborative visualization",
+    "year": "2010",
+    "abstract": "Analys av hur delade visuella referenspunkter stöder samarbete vid komplex problemlösning.",
+    "citation": "Pettersson, L. W., Kjellin, A., Lind, M., & Seipel, S. (2010). Information Visualization.",
+    "link": "https://doi.org/10.1057/ivs.2009.2",
+    "image": "/images/visual-references.jpg"
+  }
+]

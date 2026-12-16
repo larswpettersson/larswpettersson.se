@@ -1,0 +1,105 @@
+/* GENERERAD FIL – ändra inte för hand.
+ * Källa: larswpettersson/hfa-ds, tokens.json. Uppdatera med: npm run tokens */
+
+:root {
+  color-scheme: light;
+  --radius-round: 999px;
+  --info: #18456D;
+  --success: #346E4E;
+  --warning: #6D4501;
+  --foreground-base: #0D1117;
+  --border-width-normal: 1px;
+  --error: #5D1A14;
+  --background-base: #EAF0F6;
+  --border-width-strong: 3px;
+  --background-elevated: #FAFBFC;
+  --background-sunken: #E0E6EC;
+  --background-info: #7CB8F0;
+  --background-success: #B9EDC4;
+  --background-warning: #FAD153;
+  --background-error: #D79A96;
+  --foreground-muted: #57606A;
+  --foreground-subtle: #8B949E;
+  --brand-primary: #D70000;
+  --brand-primary-subtle: #FFE5E5;
+  --brand-on-primary: #FFFFFF;
+  --brand-secondary: #B30000;
+  --brand-on-secondary: #FFFFFF;
+  --brand-tertiary: #870000;
+  --brand-on-tertiary: #FFFFFF;
+  --brand-inverted: #FF4444;
+  --brand-on-inverted: #FFFFFF;
+  --small-radius: 8px;
+  --font-family-base: "Open Sans", Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-size-xs: 12px;
+  --font-family-mono: ui-monospace, Consolas, "Courier New", monospace;
+  --typography-caption-line-height: 1.35;
+  --typography-body-line-height: 1.5;
+  --typography-heading-1-line-height: 1.25;
+  --typography-heading-2-line-height: 1.25;
+  --typography-heading-3-line-height: 1.3;
+  --typography-body-bold-line-height: 1.5;
+  --typography-small-line-height: 1.5;
+  --typography-caption-bold-line-height: 1.35;
+  --typography-code-line-height: 1.5;
+}
+
+/* Mörkt tema: följer systemet, om inte besökaren valt tema själv. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --foreground-base: #FAFBFC;
+    --info: #94C7F5;
+    --warning: #EBCB7B;
+    --error: #EEA090;
+    --success: #B7FFC6;
+    --background-base: #272C34;
+    --background-elevated: #383D45;
+    --background-sunken: #191E25;
+    --background-info: #133B63;
+    --background-success: #2B5945;
+    --background-warning: #544A06;
+    --background-error: #502E24;
+    --foreground-muted: #C9D1D9;
+    --foreground-subtle: #9CA3AF;
+    --brand-primary: #FF4444;
+    --brand-primary-subtle: #3D1515;
+    --brand-secondary: #FF6666;
+    --brand-tertiary: #FF8888;
+    --brand-on-tertiary: #0D1117;
+    --brand-inverted: #D70000;
+    --border-width-strong: 2px;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --foreground-base: #FAFBFC;
+  --info: #94C7F5;
+  --warning: #EBCB7B;
+  --error: #EEA090;
+  --success: #B7FFC6;
+  --background-base: #272C34;
+  --background-elevated: #383D45;
+  --background-sunken: #191E25;
+  --background-info: #133B63;
+  --background-success: #2B5945;
+  --background-warning: #544A06;
+  --background-error: #502E24;
+  --foreground-muted: #C9D1D9;
+  --foreground-subtle: #9CA3AF;
+  --brand-primary: #FF4444;
+  --brand-primary-subtle: #3D1515;
+  --brand-secondary: #FF6666;
+  --brand-tertiary: #FF8888;
+  --brand-on-tertiary: #0D1117;
+  --brand-inverted: #D70000;
+  --border-width-strong: 2px;
+}

@@ -1,0 +1,22 @@
+{
+  "name": "larswpettersson.se",
+  "private": true,
+  "description": "Företagssajten larswpettersson.se, byggd med Eleventy och HFA DS.",
+  "type": "module",
+  "scripts": {
+    "tokens": "node scripts/sync-tokens.mjs",
+    "build": "npm run tokens && eleventy",
+    "start": "npm run tokens && eleventy --serve",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "test": "npm run build && npm run test:unit && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0"
+  }
+}

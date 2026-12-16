@@ -1,0 +1,29 @@
+{
+  "intro": "Jag förenar forskning kring ledningssystem med praktisk design för säkerhetskritiska miljöer. Genom metoder som hierarkisk uppgiftsanalys och etablerade standarder omvandlar jag komplexa krav till tydliga gränssnitt. Syftet är att skapa hållbara förutsättningar för människan att agera säkert i komplexa flöden.",
+  "areas": [
+    {
+      "title": "UX och interaktionsdesign",
+      "points": [
+        "Användarcentrerad design av ledningssystem och operatörsgränssnitt",
+        "Prototyper och användbarhetsutvärdering",
+        "Informationsvisualisering och gemensam lägesbild"
+      ]
+    },
+    {
+      "title": "Human Factors Engineering (HFE)",
+      "points": [
+        "Hierarkisk uppgiftsanalys (HTA)",
+        "Riskanalys med fokus på människans roll",
+        "RAMS och safety-arbete enligt CENELEC EN 50126"
+      ]
+    },
+    {
+      "title": "Systemarkitektur och designsystem",
+      "points": [
+        "Designsystem med designtokens och komponentbibliotek",
+        "Från krav till spårbara gränssnittslösningar",
+        "Ljust och mörkt tema, tillgänglighet och färgseende"
+      ]
+    }
+  ]
+}
