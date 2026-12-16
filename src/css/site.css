@@ -114,22 +114,42 @@ a:hover { text-decoration-thickness: 2px; }
 .nav a:hover { color: var(--foreground-base); text-decoration: underline; }
 .nav a[aria-current="page"] { color: var(--foreground-base); font-weight: var(--font-weight-bold); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 
+/* Temaväxlare: komponenten Theme i HFA DS. En 44 × 24 switch, knoppen till vänster
+   med en sol i ljust tema och till höger med en måne i mörkt tema. */
 .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  border: var(--border-width-normal) solid var(--foreground-subtle);
-  border-radius: var(--radius-round);
-  background: transparent;
-  color: var(--foreground-muted);
-  font: inherit;
-  font-size: var(--font-size-sm);
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  border: var(--border-width-normal) solid var(--foreground-muted);
+  border-radius: 12px;
+  background: var(--background-sunken);
   cursor: pointer;
 }
 .theme-toggle[hidden] { display: none; }
-.theme-toggle:hover { color: var(--foreground-base); border-color: var(--foreground-muted); }
-.theme-toggle[aria-pressed="true"] { background: var(--background-elevated); color: var(--foreground-base); }
+.theme-toggle:hover { border-color: var(--foreground-base); }
+.theme-toggle .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: var(--border-width-normal) solid var(--foreground-muted);
+  border-radius: 9px;
+  background: var(--background-elevated);
+  color: var(--foreground-base);
+  transition: left 0.15s;
+}
+.theme-toggle .knob svg { width: 14px; height: 14px; }
+.theme-toggle .moon,
+.theme-toggle[aria-checked="true"] .sun { display: none; }
+.theme-toggle[aria-checked="true"] .moon { display: block; }
+.theme-toggle[aria-checked="true"] .knob { left: 22px; }
+@media (prefers-reduced-motion: reduce) { .theme-toggle .knob { transition: none; } }
 
 /* ---------- Hero ---------- */
 

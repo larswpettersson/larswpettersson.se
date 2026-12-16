@@ -1,4 +1,5 @@
-// Temaväxlare. Utan JavaScript följer sidan systemets tema (prefers-color-scheme).
+// Temaväxlare (komponenten Theme i HFA DS: en 44 × 24 switch med sol och måne).
+// Utan JavaScript följer sidan systemets tema (prefers-color-scheme).
 (function () {
   var root = document.documentElement;
   var btn = document.querySelector(".theme-toggle");
@@ -9,7 +10,7 @@
     return root.dataset.theme || (media.matches ? "dark" : "light");
   }
   function render() {
-    btn.setAttribute("aria-pressed", String(current() === "dark"));
+    btn.setAttribute("aria-checked", String(current() === "dark"));
   }
 
   btn.hidden = false;
