@@ -36,10 +36,9 @@ layout: base.njk
         <ol class="pub-list">
 {%- for p in publications | byYearDesc %}
           <li class="pub" id="pub-{{ p.id }}">
-            <article class="pub__body{% if p.image | imageExists %} pub__body--image{% endif %}">
-{%- if p.image | imageExists %}
-              <img class="pub__image" src="{{ p.image | relative }}" alt="" loading="lazy" width="320" height="200">
-{%- endif %}
+{%- set hasImage = p.image | imageExists %}
+{%- set hasMedia = hasImage or (p.media and p.media.url) %}
+            <article class="pub__body{% if hasMedia %} pub__body--media{% endif %}">
               <div class="pub__text">
                 <p class="pub__year"><time datetime="{{ p.year }}">{{ p.year }}</time></p>
                 <h3 class="pub__title" lang="en">{{ p.title }}</h3>
@@ -53,6 +52,24 @@ layout: base.njk
 {%- endif %}
                 </p>
               </div>
+{%- if hasMedia %}
+              <figure class="pub__media">
+{%- if p.media and p.media.url %}
+                <a class="pub__media-link" href="{{ p.media.url }}">
+{%- endif %}
+{%- if hasImage %}
+                  <img class="pub__image" src="{{ p.image | relative }}" alt="" loading="lazy" width="320" height="200">
+{%- else %}
+                  <span class="pub__placeholder" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" width="48" height="48" focusable="false"><rect x="4" y="9" width="40" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="19" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 33l11-10 9 8 6-5 14 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  </span>
+{%- endif %}
+{%- if p.media and p.media.url %}
+                  <span class="pub__media-label">{{ p.media.label or "Bilder och video" }}<span class="visually-hidden"> (Google Foto)</span> <span aria-hidden="true">↗</span></span>
+                </a>
+{%- endif %}
+              </figure>
+{%- endif %}
             </article>
           </li>
 {%- endfor %}

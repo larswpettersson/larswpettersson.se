@@ -27,6 +27,7 @@ test("publications.json har de fält som sidan kräver", async () => {
     for (const key of ["id", "title", "year", "abstract", "citation"]) assert.ok(p[key], `${p.id}: ${key} saknas`);
     assert.match(p.year, /^\d{4}$/, `${p.id}: årtal`);
     assert.ok(!ids.has(p.id), `dubblett-id ${p.id}`);
+    if (p.media) assert.match(p.media.url, /^https:\/\//, `${p.id}: media.url ska vara https`);
     ids.add(p.id);
   }
 });
