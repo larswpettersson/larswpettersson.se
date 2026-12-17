@@ -282,13 +282,49 @@ a:hover { text-decoration-thickness: 2px; }
   border-left: var(--border-width-strong) solid var(--accent);
   box-shadow: var(--elevation-2), inset 0 1px 0 var(--elevation-highlight);
 }
+/* Ruta för bild eller video: till höger på bred skärm, under texten på smal. */
 @media (min-width: 48rem) {
-  .pub__body--image { grid-template-columns: 12rem 1fr; }
+  .pub__body--media { grid-template-columns: minmax(0, 1fr) 16rem; align-items: start; }
 }
+.pub__media { margin: 0; }
+.pub-more { margin-top: var(--space-5); font-size: var(--font-size-sm); }
+.pub__media-link {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--small-radius);
+  background: var(--background-sunken);
+  color: var(--foreground-base);
+  text-decoration: none;
+  box-shadow: var(--elevation-1), inset 0 0 0 var(--border-width-normal) color-mix(in srgb, var(--foreground-subtle) 40%, transparent);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.pub__media-link:hover { box-shadow: var(--elevation-2); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .pub__media-link, .pub__media-link:hover { transition: none; transform: none; } }
+.pub__placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  color: var(--accent);
+  background:
+    radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--background-sunken), var(--background-base));
+}
+.pub__media-label {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-top: var(--border-width-normal) solid color-mix(in srgb, var(--foreground-subtle) 40%, transparent);
+  background: var(--background-elevated);
+  color: var(--info);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+.pub__media-link:hover .pub__media-label { text-decoration: underline; }
 .pub__image {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--small-radius);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
   background: var(--background-sunken);
 }
 .pub__text { max-width: var(--measure); }
@@ -406,6 +442,7 @@ a:hover { text-decoration-thickness: 2px; }
 .button {
   display: inline-flex;
   align-items: center;
+  gap: 0.35em;
   min-height: 2.5rem;
   padding: var(--space-2) var(--space-4);
   border: var(--border-width-normal) solid var(--brand-primary);

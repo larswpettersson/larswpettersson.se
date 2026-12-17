@@ -56,6 +56,30 @@ test("publikationer: platshållar-DOI markeras som saknad, riktiga länkar funge
   }
 });
 
+test("publikationer med media har en ruta som länkar till bilder och video", async ({ page }) => {
+  await page.goto(SITE_URL);
+  for (const p of publications) {
+    const box = page.locator(`#pub-${p.id} .pub__media`);
+    if (p.media?.url) {
+      const link = box.locator("a.pub__media-link");
+      await expect(link).toHaveAttribute("href", p.media.url);
+      await expect(link).toContainText(p.media.label || "Bilder och video");
+      await expect(link).toBeVisible();
+    } else {
+      await expect(box.locator("a")).toHaveCount(0);
+    }
+  }
+});
+
+test("länk till Google Scholar sist i publikationerna", async ({ page }) => {
+  const site = JSON.parse(fs.readFileSync("src/_data/site.json", "utf8"));
+  await page.goto(SITE_URL);
+  const link = page.locator("#publikationer .pub-more a");
+  await expect(link).toHaveAttribute("href", site.scholarUrl);
+  await expect(link).toContainText("Google Scholar");
+  expect(site.scholarUrl).toMatch(/^https:\/\/scholar\.google\.com\//);
+});
+
 test("bilder som saknas på disk ger ingen trasig bild", async ({ page }) => {
   await page.goto(SITE_URL);
   const broken = await page.locator("img").evaluateAll((imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));

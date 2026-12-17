@@ -6,7 +6,11 @@
     "abstract": "Utvärdering av hur spatiotemporala data kan visualiseras och förstås i olika dimensioner.",
     "citation": "Kjellin, A., Pettersson, L. W., Seipel, S., & Lind, M. (2008). ACM Transactions on Applied Perception.",
     "link": "https://doi.org/10.1145/1823018.1823020",
-    "image": "/images/spatiotemporal-viz.jpg"
+    "image": "/images/spatiotemporal-viz.jpg",
+    "media": {
+      "url": "https://photos.google.com/share/AF1QipOQHaa0Egs3a90IJB3uzIX9IS6fmAuZ3wHCnjFadIqeOYwSXAhq3FP0CId650axLg?key=Wnl4VS1ZM3FNVm1rQlpwUG1qRmdfYXhFZ3JHZXFn",
+      "label": "Bilder och video från studien"
+    }
   },
   {
     "id": "2",
