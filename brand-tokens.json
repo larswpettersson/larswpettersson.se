@@ -2,19 +2,19 @@
   "$description": "Sajtens egen färgpalett. Läggs ovanpå HFA DS tokens.json: typografi, storlekar och radier kommer från HFA DS, färgerna härifrån. Samma format och namn som HFA DS.",
   "mode/light": {
     "background.base": {
-      "$value": "#F5EFE4",
+      "$value": "#F4F3FA",
       "$type": "color",
-      "$description": "Krämvit grund."
+      "$description": "Grund, ljus lavendel."
     },
     "background.elevated": {
-      "$value": "#FFFCF5",
+      "$value": "#FDFDFF",
       "$type": "color",
       "$description": "Kort och upphöjda ytor."
     },
     "background.sunken": {
-      "$value": "#EAE0CE",
+      "$value": "#E7E6F3",
       "$type": "color",
-      "$description": "Infällda sektioner, varm sand."
+      "$description": "Infällda sektioner."
     },
     "background.warning": {
       "$value": "#E8D3A3",
@@ -22,34 +22,34 @@
       "$description": "Märkning, t.ex. saknad DOI. Text = foreground.base."
     },
     "foreground.base": {
-      "$value": "#241A12",
+      "$value": "#1B1A33",
       "$type": "color",
-      "$description": "Brödtext, mörk espresso."
+      "$description": "Brödtext, nästan svart indigo."
     },
     "foreground.muted": {
-      "$value": "#5C4A3B",
+      "$value": "#48466E",
       "$type": "color",
-      "$description": "Sekundär text, valnöt."
+      "$description": "Sekundär text."
     },
     "foreground.subtle": {
-      "$value": "#9A8672",
+      "$value": "#8987AE",
       "$type": "color",
       "$description": "Linjer och ramar, inte text."
     },
     "brand.primary": {
-      "$value": "#004225",
+      "$value": "#5958A8",
       "$type": "color",
-      "$description": "British racing green."
+      "$description": "Indigo, mellannyansen."
     },
     "brand.on_primary": {
-      "$value": "#FFFCF5",
+      "$value": "#FFFFFF",
       "$type": "color",
       "$description": "Text på brand.primary."
     },
     "info": {
-      "$value": "#0B5132",
+      "$value": "#4F4E8E",
       "$type": "color",
-      "$description": "Länkar och fokus, racing green."
+      "$description": "Länkar och fokus, mörk indigo."
     },
     "accent": {
       "$value": "#A7792F",
@@ -57,42 +57,42 @@
       "$description": "Mässing. Dekor (linjer, prickar), inte text."
     },
     "accent.text": {
-      "$value": "#7A5518",
+      "$value": "#5958A8",
       "$type": "color",
-      "$description": "Mässing som klarar textkontrast."
+      "$description": "Accent som klarar textkontrast (årtal, undertitlar)."
     },
     "hero.background": {
-      "$value": "#004225",
+      "$value": "#4F4E8E",
       "$type": "color",
-      "$description": "Hero-ytan, racing green."
+      "$description": "Hero-ytan, mörk indigo."
     },
     "hero.background-deep": {
-      "$value": "#00301B",
+      "$value": "#3A3970",
       "$type": "color",
       "$description": "Hero-ytans mörkare kant (gradient)."
     },
     "hero.foreground": {
-      "$value": "#F5EFE4",
+      "$value": "#F4F3FA",
       "$type": "color",
       "$description": "Text på hero-ytan."
     },
     "hero.muted": {
-      "$value": "#D8CDB8",
+      "$value": "#D9D8F1",
       "$type": "color",
       "$description": "Sekundär text på hero-ytan."
     },
     "hero.accent": {
-      "$value": "#C9A35E",
+      "$value": "#B4B2E6",
       "$type": "color",
-      "$description": "Mässingslinje på hero-ytan."
+      "$description": "Ljus lavendel på hero-ytan."
     },
     "elevation.shadow-near": {
-      "$value": "rgba(60, 38, 18, 0.08)",
+      "$value": "rgba(40, 38, 90, 0.08)",
       "$type": "color",
       "$description": "Skugga nära ytan (djup)."
     },
     "elevation.shadow-far": {
-      "$value": "rgba(60, 38, 18, 0.12)",
+      "$value": "rgba(40, 38, 90, 0.14)",
       "$type": "color",
       "$description": "Mjuk skugga längre bort (djup)."
     },
@@ -104,17 +104,17 @@
   },
   "mode/dark": {
     "background.base": {
-      "$value": "#1F1914",
+      "$value": "#1A1A2C",
       "$type": "color",
-      "$description": "Mörk choklad."
+      "$description": "Mörk indigo."
     },
     "background.elevated": {
-      "$value": "#2C241D",
+      "$value": "#25253A",
       "$type": "color",
       "$description": "Kort och upphöjda ytor."
     },
     "background.sunken": {
-      "$value": "#16120E",
+      "$value": "#121220",
       "$type": "color",
       "$description": "Infällda sektioner."
     },
@@ -124,32 +124,32 @@
       "$description": "Märkning. Text = foreground.base."
     },
     "foreground.base": {
-      "$value": "#F4ECDF",
+      "$value": "#F1F0FA",
       "$type": "color",
-      "$description": "Brödtext, kräm."
+      "$description": "Brödtext."
     },
     "foreground.muted": {
-      "$value": "#CDBDA7",
+      "$value": "#C8C7E3",
       "$type": "color",
       "$description": "Sekundär text."
     },
     "foreground.subtle": {
-      "$value": "#8A7764",
+      "$value": "#7E7CA8",
       "$type": "color",
       "$description": "Linjer och ramar, inte text."
     },
     "brand.primary": {
-      "$value": "#3F8F66",
+      "$value": "#9391D3",
       "$type": "color",
-      "$description": "Racing green, ljusare för mörk bakgrund."
+      "$description": "Lavendel, den ljusa nyansen."
     },
     "brand.on_primary": {
-      "$value": "#16120E",
+      "$value": "#121220",
       "$type": "color",
       "$description": "Text på brand.primary."
     },
     "info": {
-      "$value": "#8FD1AC",
+      "$value": "#B4B2E6",
       "$type": "color",
       "$description": "Länkar och fokus."
     },
@@ -159,34 +159,34 @@
       "$description": "Mässing. Dekor."
     },
     "accent.text": {
-      "$value": "#D9B877",
+      "$value": "#9391D3",
       "$type": "color",
-      "$description": "Mässing som klarar textkontrast."
+      "$description": "Accent som klarar textkontrast."
     },
     "hero.background": {
-      "$value": "#123524",
+      "$value": "#3A3970",
       "$type": "color",
-      "$description": "Hero-ytan, djup racing green."
+      "$description": "Hero-ytan, djup indigo."
     },
     "hero.background-deep": {
-      "$value": "#0B2217",
+      "$value": "#24234A",
       "$type": "color",
       "$description": "Hero-ytans mörkare kant (gradient)."
     },
     "hero.foreground": {
-      "$value": "#F4ECDF",
+      "$value": "#F1F0FA",
       "$type": "color",
       "$description": "Text på hero-ytan."
     },
     "hero.muted": {
-      "$value": "#CDBDA7",
+      "$value": "#CFCEEA",
       "$type": "color",
       "$description": "Sekundär text på hero-ytan."
     },
     "hero.accent": {
-      "$value": "#C9A35E",
+      "$value": "#9391D3",
       "$type": "color",
-      "$description": "Mässingslinje på hero-ytan."
+      "$description": "Lavendel på hero-ytan."
     },
     "elevation.shadow-near": {
       "$value": "rgba(0, 0, 0, 0.30)",
