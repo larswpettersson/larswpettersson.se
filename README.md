@@ -10,7 +10,7 @@ Företagssajten för Lars W. Pettersson: UX och Human Factors Engineering för s
 
 | Vad | Fil |
 |---|---|
-| Rubrik, underrubrik, sajtnamn | `src/_data/site.json` |
+| Rubrik, underrubrik, sajtnamn, länk till Google Scholar | `src/_data/site.json` |
 | Kompetenser och löptext | `src/_data/competencies.json` |
 | Publikationer | `src/_data/publications.json` |
 | Applikationer (urval med `show`, texter och länkar) | `src/_data/applications.json` |

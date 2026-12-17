@@ -74,5 +74,10 @@ layout: base.njk
           </li>
 {%- endfor %}
         </ol>
+{%- if site.scholarUrl %}
+        <p class="pub-more">
+          <a class="button" href="{{ site.scholarUrl }}">Alla publikationer på Google Scholar <span aria-hidden="true">↗</span></a>
+        </p>
+{%- endif %}
       </div>
     </section>

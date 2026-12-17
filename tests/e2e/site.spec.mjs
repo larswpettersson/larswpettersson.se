@@ -71,6 +71,15 @@ test("publikationer med media har en ruta som länkar till bilder och video", as
   }
 });
 
+test("länk till Google Scholar sist i publikationerna", async ({ page }) => {
+  const site = JSON.parse(fs.readFileSync("src/_data/site.json", "utf8"));
+  await page.goto(SITE_URL);
+  const link = page.locator("#publikationer .pub-more a");
+  await expect(link).toHaveAttribute("href", site.scholarUrl);
+  await expect(link).toContainText("Google Scholar");
+  expect(site.scholarUrl).toMatch(/^https:\/\/scholar\.google\.com\//);
+});
+
 test("bilder som saknas på disk ger ingen trasig bild", async ({ page }) => {
   await page.goto(SITE_URL);
   const broken = await page.locator("img").evaluateAll((imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
