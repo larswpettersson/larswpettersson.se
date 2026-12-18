@@ -80,6 +80,30 @@ test("länk till Google Scholar sist i publikationerna", async ({ page }) => {
   expect(site.scholarUrl).toMatch(/^https:\/\/scholar\.google\.com\//);
 });
 
+test("kontaktuppgifter i sidfoten med klickbar e-post", async ({ page }) => {
+  const { contact } = JSON.parse(fs.readFileSync("src/_data/site.json", "utf8"));
+  const addr = `${contact.emailUser}@${contact.emailDomain}`;
+  for (const url of [SITE_URL, "/applikationer/"]) {
+    await page.goto(url);
+    const box = page.locator("footer address");
+    await expect(box).toContainText(contact.street);
+    await expect(box).toContainText(contact.postal);
+    await expect(box.getByRole("link", { name: addr })).toHaveAttribute("href", `mailto:${addr}`);
+  }
+  // Adressen står inte färdig i HTML-koden.
+  const html = fs.readFileSync("_site/index.html", "utf8");
+  expect(html).not.toContain(addr);
+});
+
+test("utan JavaScript visas e-posten som text", async ({ browser }) => {
+  const { contact } = JSON.parse(fs.readFileSync("src/_data/site.json", "utf8"));
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(SITE_URL);
+  await expect(page.locator("footer .contact__email")).toHaveText(`${contact.emailUser} <at> ${contact.emailDomain}`);
+  await context.close();
+});
+
 test("bilder som saknas på disk ger ingen trasig bild", async ({ page }) => {
   await page.goto(SITE_URL);
   const broken = await page.locator("img").evaluateAll((imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
