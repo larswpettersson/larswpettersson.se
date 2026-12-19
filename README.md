@@ -16,6 +16,7 @@ Företagssajten för Lars W. Pettersson: UX och Human Factors Engineering för s
 | Applikationer (urval med `show`, texter och länkar) | `src/_data/applications.json` |
 | Bilder till publikationer | `src/images/` (sökvägen i `image`, t.ex. `/images/agile-safety.jpg`) |
 | Länk till bilder eller video (t.ex. Google Foto) | `media.url` och `media.label` i `publications.json` |
+| Video vid en publikation | filerna i `src/media/`, `media.video` i `publications.json`. Konvertera med `ffmpeg -i in.avi -c:v libx264 -crf 26 -pix_fmt yuv420p -c:a aac -movflags +faststart ut.mp4` (och en WebM) |
 | Sidornas struktur | `src/index.njk`, `src/applikationer.njk`, `src/_includes/base.njk` |
 | Färger (ljust och mörkt tema) | `brand-tokens.json` – testerna kontrollerar WCAG AA-kontrast |
 | Layout och avstånd | `src/css/site.css` |

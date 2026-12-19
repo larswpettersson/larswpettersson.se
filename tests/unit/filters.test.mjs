@@ -36,3 +36,16 @@ test("shown visar bara verktyg med show: true", () => {
   const apps = [{ id: "a", show: true }, { id: "b", show: false }, { id: "c" }];
   assert.deepEqual(shown(apps).map((a) => a.id), ["a"]);
 });
+
+test("videofilerna finns och MP4 är byggd för snabb start (moov före mdat)", async () => {
+  const fs = await import("node:fs");
+  const { default: pubs } = await import("../../src/_data/publications.json", { with: { type: "json" } });
+  for (const p of pubs.filter((x) => x.media?.video)) {
+    const v = p.media.video;
+    for (const f of [v.mp4, v.webm, v.poster]) assert.ok(fs.existsSync("src" + f), `${p.id}: ${f} saknas`);
+    const head = fs.readFileSync("src" + v.mp4).subarray(0, 64 * 1024).toString("latin1");
+    const moov = head.indexOf("moov"), mdat = head.indexOf("mdat");
+    assert.ok(moov > 0 && (mdat < 0 || moov < mdat), `${p.id}: MP4 saknar faststart`);
+    assert.ok(fs.statSync("src" + v.mp4).size < 2 * 1024 * 1024, `${p.id}: MP4 är större än 2 MB`);
+  }
+});
