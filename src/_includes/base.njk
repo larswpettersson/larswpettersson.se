@@ -42,13 +42,23 @@
 {{ content | safe }}
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" aria-labelledby="kontakt-title">
     <div class="container site-footer__inner">
-      <p>© {{ buildYear }} {{ site.name }}</p>
-      <p><a href="#top">Till toppen <span aria-hidden="true">↑</span></a></p>
+      <div class="contact" id="kontakt">
+        <h2 id="kontakt-title" class="contact__title">Kontakt</h2>
+        <address class="contact__address">
+          {{ site.contact.name }}<br>
+          {{ site.contact.street }}<br>
+          {{ site.contact.postal }}<br>
+          <!-- E-postadressen sätts ihop av js/contact.js, så att den inte står färdig i källkoden. -->
+          <span class="contact__email" data-user="{{ site.contact.emailUser }}" data-domain="{{ site.contact.emailDomain }}">{{ site.contact.emailUser }} &lt;at&gt; {{ site.contact.emailDomain }}</span>
+        </address>
+      </div>
+      <p class="site-footer__meta">© {{ buildYear }} {{ site.name }} · <a href="#top">Till toppen <span aria-hidden="true">↑</span></a></p>
     </div>
   </footer>
 
   <script src="{{ root }}js/theme.js" defer></script>
+  <script src="{{ root }}js/contact.js" defer></script>
 </body>
 </html>

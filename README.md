@@ -10,7 +10,7 @@ Företagssajten för Lars W. Pettersson: UX och Human Factors Engineering för s
 
 | Vad | Fil |
 |---|---|
-| Rubrik, underrubrik, sajtnamn, länk till Google Scholar | `src/_data/site.json` |
+| Rubrik, underrubrik, sajtnamn, kontaktuppgifter, länk till Google Scholar | `src/_data/site.json` |
 | Kompetenser och löptext | `src/_data/competencies.json` |
 | Publikationer | `src/_data/publications.json` |
 | Applikationer (urval med `show`, texter och länkar) | `src/_data/applications.json` |
@@ -42,7 +42,7 @@ npm test         # bygger och kör alla tester
 
 ## Domän och DNS
 
-Domänen ställs in under **Settings → Pages → Custom domain** (`larswpettersson.se`). `src/CNAME` finns med för tydlighetens skull men GitHub använder inställningen när sajten publiceras med Actions.
+Domänen ställs in under **Settings → Pages → Custom domain** (`www.larswpettersson.se`). `src/CNAME` finns med för tydlighetens skull men GitHub använder inställningen när sajten publiceras med Actions.
 
 DNS hos domänregistratorn:
 

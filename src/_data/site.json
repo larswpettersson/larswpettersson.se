@@ -1,8 +1,15 @@
 {
   "name": "Lars W. Pettersson",
-  "url": "https://larswpettersson.se",
+  "url": "https://www.larswpettersson.se",
   "lang": "sv",
   "title": "UX och Human Factors Engineering för säkerhetskritiska system",
   "description": "Broar mellan komplex teknik och mänsklig förmåga, förankrat i skalbara designsystem och säkerhetskritisk metodik.",
-  "scholarUrl": "https://scholar.google.com/scholar?q=author%3A%22LW+Pettersson%22"
+  "scholarUrl": "https://scholar.google.com/scholar?q=author%3A%22LW+Pettersson%22",
+  "contact": {
+    "name": "Lars Pettersson",
+    "street": "Gryta-Säby 8",
+    "postal": "749 63 Örsundsbro",
+    "emailUser": "mail",
+    "emailDomain": "larswpettersson.se"
+  }
 }
