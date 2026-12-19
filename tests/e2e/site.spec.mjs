@@ -60,6 +60,7 @@ test("publikationer med media har en ruta som länkar till bilder och video", as
   await page.goto(SITE_URL);
   for (const p of publications) {
     const box = page.locator(`#pub-${p.id} .pub__media`);
+    if (p.media?.video) continue; // testas i videotestet nedan
     if (p.media?.url) {
       const link = box.locator("a.pub__media-link");
       await expect(link).toHaveAttribute("href", p.media.url);
@@ -102,6 +103,30 @@ test("utan JavaScript visas e-posten som text", async ({ browser }) => {
   await page.goto(SITE_URL);
   await expect(page.locator("footer .contact__email")).toHaveText(`${contact.emailUser} <at> ${contact.emailDomain}`);
   await context.close();
+});
+
+test("video vid publikationen: laddas inte förrän den spelas, har poster och går att spela", async ({ page }) => {
+  await page.goto(SITE_URL);
+  for (const p of publications.filter((x) => x.media?.video)) {
+    const v = page.locator(`#pub-${p.id} video`);
+    await expect(v).toHaveAttribute("preload", "none");
+    await expect(v).toHaveAttribute("controls", "");
+    await expect(v.locator("source")).toHaveCount(2);
+    const poster = await v.getAttribute("poster");
+    expect((await page.request.get(poster)).ok()).toBe(true);
+    // Videon spelas upp utan fel i webbläsaren.
+    await v.scrollIntoViewIfNeeded();
+    const ok = await v.evaluate(async (el) => {
+      el.muted = true;
+      await el.play();
+      await new Promise((r) => setTimeout(r, 400));
+      const t = el.currentTime;
+      el.pause();
+      return t > 0 && !el.error;
+    });
+    expect(ok).toBe(true);
+    if (p.media.url) await expect(page.locator(`#pub-${p.id} figcaption a`)).toHaveAttribute("href", p.media.url);
+  }
 });
 
 test("bilder som saknas på disk ger ingen trasig bild", async ({ page }) => {
