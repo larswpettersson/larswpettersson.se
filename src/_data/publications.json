@@ -9,7 +9,15 @@
     "image": "/images/spatiotemporal-viz.jpg",
     "media": {
       "url": "https://photos.google.com/share/AF1QipOQHaa0Egs3a90IJB3uzIX9IS6fmAuZ3wHCnjFadIqeOYwSXAhq3FP0CId650axLg?key=Wnl4VS1ZM3FNVm1rQlpwUG1qRmdfYXhFZ3JHZXFn",
-      "label": "Bilder och video från studien"
+      "label": "Fler bilder och video från studien",
+      "video": {
+        "mp4": "/media/spatiotemporal-viz.mp4",
+        "webm": "/media/spatiotemporal-viz.webm",
+        "poster": "/media/spatiotemporal-viz-poster.jpg",
+        "width": 640,
+        "height": 480,
+        "description": "Video från studien: rörelsebanor över tid visade i 3D ovanpå en karta."
+      }
     }
   },
   {

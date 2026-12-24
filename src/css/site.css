@@ -287,6 +287,16 @@ a:hover { text-decoration-thickness: 2px; }
   .pub__body--media { grid-template-columns: minmax(0, 1fr) 16rem; align-items: start; }
 }
 .pub__media { margin: 0; }
+.pub__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--small-radius);
+  background: #000;
+  box-shadow: var(--elevation-2);
+}
+.pub__media figcaption .pub__media-label { padding-inline: 0; border: 0; background: none; }
 .pub-more { margin-top: var(--space-5); font-size: var(--font-size-sm); }
 .pub__media-link {
   display: block;

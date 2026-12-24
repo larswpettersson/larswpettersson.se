@@ -37,7 +37,8 @@ layout: base.njk
 {%- for p in publications | byYearDesc %}
           <li class="pub" id="pub-{{ p.id }}">
 {%- set hasImage = p.image | imageExists %}
-{%- set hasMedia = hasImage or (p.media and p.media.url) %}
+{%- set video = p.media.video if p.media else null %}
+{%- set hasMedia = hasImage or video or (p.media and p.media.url) %}
             <article class="pub__body{% if hasMedia %} pub__body--media{% endif %}">
               <div class="pub__text">
                 <p class="pub__year"><time datetime="{{ p.year }}">{{ p.year }}</time></p>
@@ -54,6 +55,16 @@ layout: base.njk
               </div>
 {%- if hasMedia %}
               <figure class="pub__media">
+{%- if video %}
+                <video class="pub__video" controls playsinline preload="none" width="{{ video.width }}" height="{{ video.height }}" poster="{{ video.poster | relative }}" aria-label="{{ video.description }}">
+                  <source src="{{ video.webm | relative }}" type="video/webm">
+                  <source src="{{ video.mp4 | relative }}" type="video/mp4">
+                  <a href="{{ video.mp4 | relative }}">Ladda ner videon (MP4)</a>
+                </video>
+{%- if p.media.url %}
+                <figcaption><a class="pub__media-label" href="{{ p.media.url }}">{{ p.media.label or "Fler bilder och video" }}<span class="visually-hidden"> (Google Foto)</span> <span aria-hidden="true">↗</span></a></figcaption>
+{%- endif %}
+{%- else %}
 {%- if p.media and p.media.url %}
                 <a class="pub__media-link" href="{{ p.media.url }}">
 {%- endif %}
@@ -67,6 +78,7 @@ layout: base.njk
 {%- if p.media and p.media.url %}
                   <span class="pub__media-label">{{ p.media.label or "Bilder och video" }}<span class="visually-hidden"> (Google Foto)</span> <span aria-hidden="true">↗</span></span>
                 </a>
+{%- endif %}
 {%- endif %}
               </figure>
 {%- endif %}

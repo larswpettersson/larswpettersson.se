@@ -23,7 +23,7 @@ export function shown(apps) {
 }
 
 export default function (eleventyConfig) {
-  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/images": "images", "src/favicon.svg": "favicon.svg", "src/CNAME": "CNAME" });
+  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/images": "images", "src/media": "media", "src/favicon.svg": "favicon.svg", "src/CNAME": "CNAME" });
   eleventyConfig.addFilter("isRealLink", isRealLink);
   eleventyConfig.addFilter("byYearDesc", byYearDesc);
   eleventyConfig.addFilter("shown", shown);
