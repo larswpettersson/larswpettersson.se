@@ -1,5 +1,5 @@
 {
-  "$description": "Sajtens egen färgpalett. Läggs ovanpå HFA DS tokens.json: typografi, storlekar och radier kommer från HFA DS, färgerna härifrån. Samma format och namn som HFA DS.",
+  "$description": "Sajtens egen färgpalett. Läggs ovanpå HFA DS tokens.json: typografi, storlekar och radier kommer från HFA DS, färgerna härifrån. Samma format och namn som HFA DS. Profilfärgerna heter Periwinkle (#9391D3), Iris (#5958A8) och Skymning (#4F4E8E).",
   "mode/light": {
     "background.base": {
       "$value": "#F4F3FA",
@@ -39,7 +39,7 @@
     "brand.primary": {
       "$value": "#5958A8",
       "$type": "color",
-      "$description": "Indigo, mellannyansen."
+      "$description": "Iris. Indigo, mellannyansen."
     },
     "brand.on_primary": {
       "$value": "#FFFFFF",
@@ -49,7 +49,7 @@
     "info": {
       "$value": "#4F4E8E",
       "$type": "color",
-      "$description": "Länkar och fokus, mörk indigo."
+      "$description": "Skymning. Länkar och fokus, mörk indigo."
     },
     "accent": {
       "$value": "#A7792F",
@@ -59,12 +59,12 @@
     "accent.text": {
       "$value": "#5958A8",
       "$type": "color",
-      "$description": "Accent som klarar textkontrast (årtal, undertitlar)."
+      "$description": "Iris. Accent som klarar textkontrast (årtal, undertitlar)."
     },
     "hero.background": {
       "$value": "#4F4E8E",
       "$type": "color",
-      "$description": "Hero-ytan, mörk indigo."
+      "$description": "Skymning. Hero-ytan, mörk indigo."
     },
     "hero.background-deep": {
       "$value": "#3A3970",
@@ -141,7 +141,7 @@
     "brand.primary": {
       "$value": "#9391D3",
       "$type": "color",
-      "$description": "Lavendel, den ljusa nyansen."
+      "$description": "Periwinkle. Lavendel, den ljusa nyansen."
     },
     "brand.on_primary": {
       "$value": "#121220",
@@ -161,7 +161,7 @@
     "accent.text": {
       "$value": "#9391D3",
       "$type": "color",
-      "$description": "Accent som klarar textkontrast."
+      "$description": "Periwinkle. Accent som klarar textkontrast."
     },
     "hero.background": {
       "$value": "#3A3970",
@@ -186,7 +186,7 @@
     "hero.accent": {
       "$value": "#9391D3",
       "$type": "color",
-      "$description": "Lavendel på hero-ytan."
+      "$description": "Periwinkle. Lavendel på hero-ytan."
     },
     "elevation.shadow-near": {
       "$value": "rgba(0, 0, 0, 0.30)",

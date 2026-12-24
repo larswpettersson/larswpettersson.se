@@ -3,7 +3,7 @@
 Företagssajten för Lars W. Pettersson: UX och Human Factors Engineering för säkerhetskritiska system.
 
 - **Generator:** [Eleventy](https://www.11ty.dev/) – ger ren, statisk HTML utan JavaScript-ramverk.
-- **Design:** typsnitt, storlekar och radier hämtas från [HFA DS](https://github.com/larswpettersson/hfa-ds) (`tokens.json`). Färgerna är sajtens egen palett i `brand-tokens.json` (indigo och lavendel med en mässingsaccent), som läggs ovanpå. Båda blir CSS-variabler i `src/css/hfa-tokens.css`. Ljust och mörkt tema följer besökarens system, och kan väljas med knappen i sidhuvudet.
+- **Design:** typsnitt, storlekar och radier hämtas från [HFA DS](https://github.com/larswpettersson/hfa-ds) (`tokens.json`). Färgerna är sajtens egen palett i `brand-tokens.json` (Periwinkle `#9391D3`, Iris `#5958A8` och Skymning `#4F4E8E`, med en mässingsaccent), som läggs ovanpå. Båda blir CSS-variabler i `src/css/hfa-tokens.css`. Ljust och mörkt tema följer besökarens system, och kan väljas med knappen i sidhuvudet.
 - **Drift:** GitHub Pages via GitHub Actions, egen domän `larswpettersson.se`.
 
 ## Ändra innehåll
